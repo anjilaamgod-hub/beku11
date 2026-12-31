@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLSTICE — Open-Air Parties &amp; Bespoke Event Production</title>
+
+  <!-- Google Fonts: Instrument Serif (Editorial Display) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            sand: '#F2ECE1',
+            espresso: '#1A1816',
+            muted: '#665E57',
+            terracotta: '#E85D3F',
+            saffron: '#F2B705',
+            sage: '#6B8E78',
+            line: 'rgba(26, 24, 22, 0.12)',
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --espresso: #1A1816;
+      --terracotta: #E85D3F;
+      --sage: #6B8E78;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--espresso);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Smooth horizontal marquee ticker */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Subtle editorial reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hairline editorial border helper */
+    .hairline {
+      border-color: rgba(26, 24, 22, 0.13);
+    }
+
+    /* Gallery image zoom */
+    .gallery-img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gallery-card:hover .gallery-img {
+      transform: scale(1.06);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CCC0;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E85D3F;
+    }
+
+    /* Modal fade transition */
+    .modal-backdrop {
+      transition: opacity 0.28s ease;
+    }
+    .modal-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+  </style>
+</head>
+<body class="bg-cream text-espresso antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- =========================================================
+       1. STICKY NAVIGATION BAR
+  ========================================================== -->
+  <header id="navbar" class="sticky top-0 z-40 border-b hairline bg-cream/90 backdrop-blur-md transition-shadow duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+      <!-- Brand Wordmark -->
+      <a href="#hero" class="flex items-center gap-2 group">
+        <span class="inline-block h-2.5 w-2.5 rounded-full bg-terracotta transition-transform duration-300 group-hover:scale-125"></span>
+        <span class="font-serif text-3xl tracking-tight text-espresso leading-none">SOLSTICE</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#about" class="hover:text-espresso transition-colors">About</a>
+        <a href="#events" class="hover:text-espresso transition-colors">Events</a>
+        <a href="#services" class="hover:text-espresso transition-colors">Services</a>
+        <a href="#gallery" class="hover:text-espresso transition-colors">Gallery</a>
+        <a href="#booking" class="hover:text-espresso transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <a href="#booking" class="hidden sm:inline-flex items-center rounded-full bg-espresso px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-cream hover:bg-terracotta transition-colors">
+          Book an Event
+        </a>
+        <button id="mobileMenuBtn" aria-label="Toggle navigation menu" class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border hairline text-espresso hover:bg-sand transition-colors">
+          <svg id="hamburgerIcon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="closeIcon" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t hairline bg-cream px-5 py-5">
+      <div class="flex flex-col space-y-3 text-base font-medium text-espresso">
+        <a href="#about" class="mobile-link py-1.5 border-b hairline">About</a>
+        <a href="#events" class="mobile-link py-1.5 border-b hairline">Events</a>
+        <a href="#services" class="mobile-link py-1.5 border-b hairline">Services</a>
+        <a href="#gallery" class="mobile-link py-1.5 border-b hairline">Gallery</a>
+        <a href="#booking" class="mobile-link py-1.5">Contact</a>
+        <a href="#booking" class="mobile-link mt-2 inline-flex justify-center rounded-full bg-terracotta px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white">
+          Book an Event
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO SECTION + MARQUEE TICKER
+    ========================================================== -->
+    <section id="hero" class="relative pt-10 pb-14 sm:pt-14 lg:pt-16 lg:pb-20">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <!-- Editorial Grid -->
+        <div class="grid items-end gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Headline Column -->
+          <div class="lg:col-span-7">
+            <div class="mb-5 inline-flex items-center gap-2 rounded-full border hairline bg-sand/70 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-espresso">
+              <span class="h-1.5 w-1.5 rounded-full bg-sage"></span>
+              Spring / Summer Season · 2026
+            </div>
+
+            <h1 class="font-serif text-6xl leading-[0.95] tracking-tight text-espresso sm:text-7xl lg:text-[6.2rem]">
+              GOLDEN HOUR
+              <span class="block italic text-terracotta">&amp; BEYOND</span>
+            </h1>
+
+            <p class="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              We curate sunlit open-air parties, rooftop DJ sessions, botanical garden soirées, and bespoke private celebrations crafted for music, warmth, and connection.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#events" class="inline-flex items-center gap-2 rounded-full bg-terracotta px-7 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-espresso transition-colors">
+                Explore Events
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a href="#booking" class="inline-flex items-center rounded-full border border-espresso/25 bg-transparent px-7 py-3.5 text-sm font-semibold text-espresso hover:border-espresso hover:bg-sand transition-colors">
+                Plan With Us
+              </a>
+            </div>
+          </div>
+
+          <!-- Featured Hero Image Column -->
+          <div class="lg:col-span-5">
+            <div class="relative overflow-hidden rounded-[2rem] border hairline bg-sand">
+              <img
+                src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1200&q=85"
+                onerror="this.src='https://placehold.co/900x1050/F2ECE1/1A1816?text=SOLSTICE+GOLDEN+HOUR'"
+                alt="Sunlit outdoor rooftop celebration at golden hour"
+                class="h-[420px] w-full object-cover sm:h-[480px]"
+              />
+              <!-- Floating Cream Pill Badge -->
+              <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-full border hairline bg-cream/95 px-5 py-3 backdrop-blur-md shadow-sm">
+                <div>
+                  <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-terracotta">Next Session</p>
+                  <p class="text-sm font-semibold text-espresso">Golden Hour Rooftop · May 16</p>
+                </div>
+                <a href="#events" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-espresso text-cream hover:bg-terracotta transition-colors" aria-label="View next event">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terracotta Marquee Ticker -->
+      <div class="marquee-wrapper mt-14 overflow-hidden border-y hairline bg-terracotta py-3.5 text-cream sm:mt-20">
+        <div class="marquee-track text-xs font-semibold uppercase tracking-[0.22em] sm:text-sm">
+          <div class="flex items-center gap-8 pr-8">
+            <span>ROOFTOP SESSIONS</span>
+            <span class="text-saffron">•</span>
+            <span>PRIVATE SOIRÉES</span>
+            <span class="text-saffron">•</span>
+            <span>LIVE DJS</span>
+            <span class="text-saffron">•</span>
+            <span>GARDEN PARTIES</span>
+            <span class="text-saffron">•</span>
+            <span>FESTIVAL VIBES</span>
+            <span class="text-saffron">•</span>
+          </div>
+          <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+            <span>ROOFTOP SESSIONS</span>
+            <span class="text-saffron">•</span>
+            <span>PRIVATE SOIRÉES</span>
+            <span class="text-saffron">•</span>
+            <span>LIVE DJS</span>
+            <span class="text-saffron">•</span>
+            <span>GARDEN PARTIES</span>
+            <span class="text-saffron">•</span>
+            <span>FESTIVAL VIBES</span>
+            <span class="text-saffron">•</span>
+          </div>
+          <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+            <span>ROOFTOP SESSIONS</span>
+            <span class="text-saffron">•</span>
+            <span>PRIVATE SOIRÉES</span>
+            <span class="text-saffron">•</span>
+            <span>LIVE DJS</span>
+            <span class="text-saffron">•</span>
+            <span>GARDEN PARTIES</span>
+            <span class="text-saffron">•</span>
+            <span>FESTIVAL VIBES</span>
+            <span class="text-saffron">•</span>
+          </div>
+          <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+            <span>ROOFTOP SESSIONS</span>
+            <span class="text-saffron">•</span>
+            <span>PRIVATE SOIRÉES</span>
+            <span class="text-saffron">•</span>
+            <span>LIVE DJS</span>
+            <span class="text-saffron">•</span>
+            <span>GARDEN PARTIES</span>
+            <span class="text-saffron">•</span>
+            <span>FESTIVAL VIBES</span>
+            <span class="text-saffron">•</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT SOLSTICE (ASYMMETRICAL 2-COLUMN)
+    ========================================================== -->
+    <section id="about" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+          <!-- Left Editorial Column -->
+          <div class="reveal lg:col-span-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">01 / About Solstice</p>
+            <h2 class="mt-3 font-serif text-4xl leading-[1.08] text-espresso sm:text-5xl">
+              A boutique studio for <span class="italic text-terracotta">unhurried, sunlit</span> celebrations.
+            </h2>
+            <p class="mt-6 text-base leading-relaxed text-muted">
+              Founded by music curators, florists, and spatial designers, Solstice reimagines the modern party. We step away from dark, crowded rooms in favor of airy architecture, vinyl warmth, natural wine, and effortless style.
+            </p>
+            <p class="mt-4 text-base leading-relaxed text-muted">
+              Whether hosting an intimate 40-guest terrace dinner or a 1,200-person coastal music weekend, we obsess over every lighting cue, track transition, and tablescape detail.
+            </p>
+
+            <!-- Metrics Strip -->
+            <div class="mt-10 grid grid-cols-3 gap-4 border-t hairline pt-8">
+              <div>
+                <p class="font-serif text-4xl text-espresso sm:text-5xl">180+</p>
+                <p class="mt-1 text-xs font-medium text-muted">Events Curated</p>
+              </div>
+              <div>
+                <p class="font-serif text-4xl text-espresso sm:text-5xl">45K+</p>
+                <p class="mt-1 text-xs font-medium text-muted">Guests Hosted</p>
+              </div>
+              <div>
+                <p class="font-serif text-4xl text-espresso sm:text-5xl">24+</p>
+                <p class="mt-1 text-xs font-medium text-muted">Creative Partners</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Staggered Image Column -->
+          <div class="reveal lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="overflow-hidden rounded-[2rem] border hairline bg-sand">
+              <img
+                src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=85"
+                onerror="this.src='https://placehold.co/700x880/F2ECE1/1A1816?text=SOLSTICE+TOAST'"
+                alt="Guests sharing a champagne toast at an outdoor party"
+                class="h-80 sm:h-[420px] w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-col gap-6 sm:mt-12">
+              <div class="overflow-hidden rounded-[2rem] border hairline bg-sand">
+                <img
+                  src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.src='https://placehold.co/700x600/F2ECE1/1A1816?text=TABLE+STYLING'"
+                  alt="Mediterranean styled celebration dinner table"
+                  class="h-64 w-full object-cover"
+                />
+              </div>
+              <div class="rounded-[1.75rem] border hairline bg-sand/70 p-6">
+                <p class="font-serif text-2xl italic text-espresso">“Good light, great records, and the right people in one room.”</p>
+                <p class="mt-2 text-xs font-semibold uppercase tracking-widest text-muted">— Solstice Manifesto</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. UPCOMING EVENTS (FILTERABLE CARDS + MODAL)
+    ========================================================== -->
+    <section id="events" class="border-t hairline bg-sand/45 py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">02 / Season Calendar</p>
+            <h2 class="mt-2 font-serif text-4xl text-espresso sm:text-6xl">Upcoming <span class="italic">Events</span></h2>
+          </div>
+
+          <!-- Filter Pills -->
+          <div id="filterBar" class="flex flex-wrap gap-2">
+            <button data-filter="All" class="filter-btn rounded-full bg-espresso px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cream transition-colors">All</button>
+            <button data-filter="Rooftop" class="filter-btn rounded-full border hairline bg-cream px-4 py-2 text-xs font-semibold uppercase tracking-wider text-espresso hover:border-terracotta transition-colors">Rooftop</button>
+            <button data-filter="Garden" class="filter-btn rounded-full border hairline bg-cream px-4 py-2 text-xs font-semibold uppercase tracking-wider text-espresso hover:border-terracotta transition-colors">Garden</button>
+            <button data-filter="Private" class="filter-btn rounded-full border hairline bg-cream px-4 py-2 text-xs font-semibold uppercase tracking-wider text-espresso hover:border-terracotta transition-colors">Private</button>
+            <button data-filter="Festival" class="filter-btn rounded-full border hairline bg-cream px-4 py-2 text-xs font-semibold uppercase tracking-wider text-espresso hover:border-terracotta transition-colors">Festival</button>
+          </div>
+        </div>
+
+        <!-- Dynamic Events Grid -->
+        <div id="eventsGrid" class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. OUR SERVICES (NUMBERED EDITORIAL ROWS 01–05)
+    ========================================================== -->
+    <section id="services" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="reveal mb-14 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">03 / Capabilities</p>
+            <h2 class="mt-2 font-serif text-4xl text-espresso sm:text-6xl">Our <span class="italic text-terracotta">Services</span></h2>
+          </div>
+          <p class="max-w-md text-sm text-muted">
+            End-to-end creative direction and logistics tailored for hosts, brands, and discerning venues.
+          </p>
+        </div>
+
+        <div class="border-t hairline divide-y divide-[rgba(26,24,22,0.13)]">
+          <!-- Row 01 -->
+          <div class="reveal group flex flex-col gap-4 py-8 transition-colors duration-300 hover:bg-sand/55 px-4 -mx-4 rounded-2xl md:flex-row md:items-center md:justify-between">
+            <div class="flex items-baseline gap-6">
+              <span class="font-serif text-2xl text-terracotta sm:text-3xl">01</span>
+              <h3 class="font-serif text-3xl text-espresso sm:text-4xl transition-transform duration-300 group-hover:translate-x-2">Private Celebrations</h3>
+            </div>
+            <p class="max-w-md text-sm text-muted md:text-right">
+              Milestone birthdays, engagements, and anniversary dinners designed with bespoke menus, floral installations, and warm ambiance.
+            </p>
+          </div>
+
+          <!-- Row 02 -->
+          <div class="reveal group flex flex-col gap-4 py-8 transition-colors duration-300 hover:bg-sand/55 px-4 -mx-4 rounded-2xl md:flex-row md:items-center md:justify-between">
+            <div class="flex items-baseline gap-6">
+              <span class="font-serif text-2xl text-terracotta sm:text-3xl">02</span>
+              <h3 class="font-serif text-3xl text-espresso sm:text-4xl transition-transform duration-300 group-hover:translate-x-2">Rooftop &amp; Club Takeovers</h3>
+            </div>
+            <p class="max-w-md text-sm text-muted md:text-right">
+              Full architectural transformation of terraces, decks, and lofts with sunlit soundstages and curated hospitality teams.
+            </p>
+          </div>
+
+          <!-- Row 03 -->
+          <div class="reveal group flex flex-col gap-4 py-8 transition-colors duration-300 hover:bg-sand/55 px-4 -mx-4 rounded-2xl md:flex-row md:items-center md:justify-between">
+            <div class="flex items-baseline gap-6">
+              <span class="font-serif text-2xl text-terracotta sm:text-3xl">03</span>
+              <h3 class="font-serif text-3xl text-espresso sm:text-4xl transition-transform duration-300 group-hover:translate-x-2">Brand Launches &amp; Pop-Ups</h3>
+            </div>
+            <p class="max-w-md text-sm text-muted md:text-right">
+              Editorial experiential moments for fashion, beauty, and hospitality brands looking to make an unforgettable cultural splash.
+            </p>
+          </div>
+
+          <!-- Row 04 -->
+          <div class="reveal group flex flex-col gap-4 py-8 transition-colors duration-300 hover:bg-sand/55 px-4 -mx-4 rounded-2xl md:flex-row md:items-center md:justify-between">
+            <div class="flex items-baseline gap-6">
+              <span class="font-serif text-2xl text-terracotta sm:text-3xl">04</span>
+              <h3 class="font-serif text-3xl text-espresso sm:text-4xl transition-transform duration-300 group-hover:translate-x-2">Live DJ &amp; Music Curation</h3>
+            </div>
+            <p class="max-w-md text-sm text-muted md:text-right">
+              Vinyl selectors, live percussionists, acoustic ensembles, and custom soundscapes tuned to every phase of the evening.
+            </p>
+          </div>
+
+          <!-- Row 05 -->
+          <div class="reveal group flex flex-col gap-4 py-8 transition-colors duration-300 hover:bg-sand/55 px-4 -mx-4 rounded-2xl md:flex-row md:items-center md:justify-between">
+            <div class="flex items-baseline gap-6">
+              <span class="font-serif text-2xl text-terracotta sm:text-3xl">05</span>
+              <h3 class="font-serif text-3xl text-espresso sm:text-4xl transition-transform duration-300 group-hover:translate-x-2">Full Event Production &amp; Styling</h3>
+            </div>
+            <p class="max-w-md text-sm text-muted md:text-right">
+              Spatial design, lighting, custom signage, bar programs, guest management, and on-site show calling from start to finish.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. FEATURED EXPERIENCE (HIGH-IMPACT SPLIT BANNER)
+    ========================================================== -->
+    <section class="border-y hairline bg-espresso text-cream">
+      <div class="grid lg:grid-cols-2">
+        <!-- Photo Half -->
+        <div class="relative min-h-[380px] overflow-hidden lg:min-h-[560px]">
+          <img
+            src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=85"
+            onerror="this.src='https://placehold.co/1000x800/1A1816/FAF7F2?text=SOLSTICE+EXPERIENCE'"
+            alt="Sunlit festival crowd enjoying live music"
+            class="h-full w-full object-cover"
+          />
+        </div>
+
+        <!-- Editorial Quote Half -->
+        <div class="reveal flex flex-col justify-center px-6 py-16 sm:px-12 lg:px-16">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-saffron">Featured Experience</p>
+          <blockquote class="mt-5 font-serif text-4xl leading-[1.08] text-cream sm:text-5xl lg:text-6xl">
+            “Crafted for <span class="italic text-terracotta">connection</span>, music, and light.”
+          </blockquote>
+          <p class="mt-6 max-w-lg text-base leading-relaxed text-cream/75">
+            Every Solstice gathering is built around the natural arc of the day—opening with sunlit aperitifs and warm grooves, peaking as the sky turns amber, and lingering effortlessly under string lights.
+          </p>
+
+          <ul class="mt-8 space-y-3 border-t border-cream/15 pt-8 text-sm text-cream/90">
+            <li class="flex items-center gap-3">
+              <span class="h-1.5 w-1.5 rounded-full bg-saffron"></span>
+              Custom Hi-Fi sound rigs engineered for warm, clear outdoor audio
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="h-1.5 w-1.5 rounded-full bg-terracotta"></span>
+              Seasonal cocktail &amp; natural wine programs crafted with local mixologists
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="h-1.5 w-1.5 rounded-full bg-sage"></span>
+              Tactile decor, linen styling, and ambient architectural lighting
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. PHOTO GALLERY (MASONRY-STYLE + LIGHTBOX)
+    ========================================================== -->
+    <section id="gallery" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="reveal mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">04 / Lookbook</p>
+            <h2 class="mt-2 font-serif text-4xl text-espresso sm:text-6xl">Captured <span class="italic">Moments</span></h2>
+          </div>
+          <p class="max-w-sm text-sm text-muted">
+            Click any photograph to open the full-resolution editorial view.
+          </p>
+        </div>
+
+        <div id="galleryGrid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. TESTIMONIALS
+    ========================================================== -->
+    <section id="testimonials" class="border-t hairline bg-sand/45 py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="reveal mb-12 text-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">05 / Guest Notes</p>
+          <h2 class="mt-2 font-serif text-4xl text-espresso sm:text-5xl">Loved by <span class="italic text-terracotta">hosts &amp; guests</span></h2>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- Review 1 -->
+          <article class="reveal flex flex-col justify-between rounded-[2rem] border hairline bg-cream p-8">
+            <div>
+              <div class="flex gap-1 text-saffron text-sm" aria-label="5 out of 5 stars">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="mt-5 font-serif text-2xl leading-snug text-espresso">
+                “Our summer rooftop anniversary felt like an editorial spread in a magazine. The music flow and golden-hour table styling were pure magic.”
+              </p>
+            </div>
+            <div class="mt-8 border-t hairline pt-5">
+              <p class="text-sm font-semibold text-espresso">Camille Laurent</p>
+              <p class="text-xs text-muted">Private Rooftop Dinner</p>
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="reveal flex flex-col justify-between rounded-[2rem] border hairline bg-cream p-8">
+            <div>
+              <div class="flex gap-1 text-saffron text-sm" aria-label="5 out of 5 stars">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="mt-5 font-serif text-2xl leading-snug text-espresso">
+                “Solstice handled our brand launch pop-up from concept to last track. Every single guest asked who produced the evening.”
+              </p>
+            </div>
+            <div class="mt-8 border-t hairline pt-5">
+              <p class="text-sm font-semibold text-espresso">Daniel Brooks</p>
+              <p class="text-xs text-muted">Brand Launch &amp; Pop-Up</p>
+            </div>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="reveal flex flex-col justify-between rounded-[2rem] border hairline bg-cream p-8">
+            <div>
+              <div class="flex gap-1 text-saffron text-sm" aria-label="5 out of 5 stars">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="mt-5 font-serif text-2xl leading-snug text-espresso">
+                “Easily the best open-air DJ series in the city. Warm crowd, incredible natural wine list, and crystal-clear sound under the stars.”
+              </p>
+            </div>
+            <div class="mt-8 border-t hairline pt-5">
+              <p class="text-sm font-semibold text-espresso">Maya Patel</p>
+              <p class="text-xs text-muted">Botanical Garden Soirée</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. BOOKING & INQUIRY SECTION
+    ========================================================== -->
+    <section id="booking" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <!-- Left Contact Details -->
+          <div class="reveal lg:col-span-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">06 / Inquiries</p>
+            <h2 class="mt-3 font-serif text-4xl leading-[1.05] text-espresso sm:text-6xl">
+              Let’s plan your <span class="italic text-terracotta">next gathering</span>.
+            </h2>
+            <p class="mt-5 text-base leading-relaxed text-muted">
+              Tell us about your vision, preferred date, and guest count. Our producers reply within 24 hours with a tailored moodboard and proposal.
+            </p>
+
+            <div class="mt-10 space-y-5 border-t hairline pt-8 text-sm">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Studio Email</p>
+                <a href="mailto:hello@solstice-events.com" class="mt-1 block text-base font-medium text-espresso hover:text-terracotta transition-colors">hello@solstice-events.com</a>
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Bookings Desk</p>
+                <p class="mt-1 text-base font-medium text-espresso">+1 (555) 892-4410</p>
+              </div>
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Showroom</p>
+                <p class="mt-1 text-base font-medium text-espresso">418 Mercer Courtyard, Suite 3B</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Booking Form -->
+          <div class="reveal lg:col-span-7">
+            <form id="bookingForm" novalidate class="rounded-[2rem] border hairline bg-sand/55 p-6 sm:p-10">
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="fullName" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-espresso">Full Name *</label>
+                  <input id="fullName" name="fullName" type="text" required placeholder="Elena Morales" class="w-full rounded-xl border hairline bg-cream px-4 py-3 text-sm text-espresso placeholder:text-muted/60 focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20" />
+                </div>
+                <div>
+                  <label for="email" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-espresso">Email Address *</label>
+                  <input id="email" name="email" type="email" required placeholder="elena@example.com" class="w-full rounded-xl border hairline bg-cream px-4 py-3 text-sm text-espresso placeholder:text-muted/60 focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20" />
+                </div>
+              </div>
+
+              <div class="mt-5 grid gap-5 sm:grid-cols-3">
+                <div>
+                  <label for="eventType" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-espresso">Event Type *</label>
+                  <select id="eventType" name="eventType" required class="w-full rounded-xl border hairline bg-cream px-4 py-3 text-sm text-espresso focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20">
+                    <option value="">Select type</option>
+                    <option value="Golden Hour Rooftop">Golden Hour Rooftop</option>
+                    <option value="Botanical Garden Soirée">Botanical Garden Soirée</option>
+                    <option value="Amalfi Poolside Session">Amalfi Poolside Session</option>
+                    <option value="Vinyl & Natural Wine Night">Vinyl &amp; Natural Wine Night</option>
+                    <option value="Midsummer Secret Dinner">Midsummer Secret Dinner</option>
+                    <option value="Solstice Weekend Festival">Solstice Weekend Festival</option>
+                    <option value="Private Celebration">Private Celebration</option>
+                    <option value="Brand Launch & Pop-Up">Brand Launch &amp; Pop-Up</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="eventDate" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-espresso">Event Date *</label>
+                  <input id="eventDate" name="eventDate" type="date" required class="w-full rounded-xl border hairline bg-cream px-4 py-3 text-sm text-espresso focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20" />
+                </div>
+                <div>
+                  <label for="guestCount" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-espresso">Guest Count *</label>
+                  <input id="guestCount" name="guestCount" type="number" min="10" max="5000" required placeholder="120" class="w-full rounded-xl border hairline bg-cream px-4 py-3 text-sm text-espresso placeholder:text-muted/60 focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20" />
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <label for="message" class="mb-2 block text-xs font-semibold uppercase tracking-wider text-espresso">Tell Us More</label>
+                <textarea id="message" name="message" rows="4" placeholder="Share your preferred venue vibe, music style, or any special requests..." class="w-full rounded-xl border hairline bg-cream px-4 py-3 text-sm text-espresso placeholder:text-muted/60 focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20"></textarea>
+              </div>
+
+              <p id="formError" class="mt-4 hidden text-xs font-medium text-terracotta"></p>
+
+              <button type="submit" class="mt-6 w-full rounded-full bg-espresso px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-cream hover:bg-terracotta transition-colors">
+                Send Booking Inquiry
+              </button>
+
+              <!-- Inline Confirmation Banner -->
+              <div id="formSuccess" class="mt-5 hidden rounded-2xl border border-sage/40 bg-sage/15 px-5 py-4 text-sm text-espresso">
+                <p class="font-semibold text-sage">Inquiry received — thank you!</p>
+                <p class="mt-1 text-xs text-muted">Our Solstice production team will reach out within 24 hours to begin planning.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       10. EDITORIAL FOOTER
+  ========================================================== -->
+  <footer class="border-t hairline bg-cream pt-16 pb-10">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div class="flex flex-col gap-10 border-b hairline pb-12 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Sunlit Gatherings &amp; Event Studio</p>
+          <a href="#hero" class="mt-2 block font-serif text-7xl leading-none tracking-tight text-espresso sm:text-8xl lg:text-[7.5rem] hover:text-terracotta transition-colors">
+            SOLSTICE
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-8 text-sm font-medium text-muted">
+          <div class="flex flex-col gap-2.5">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-espresso">Navigate</p>
+            <a href="#about" class="hover:text-terracotta transition-colors">About</a>
+            <a href="#events" class="hover:text-terracotta transition-colors">Events</a>
+            <a href="#services" class="hover:text-terracotta transition-colors">Services</a>
+            <a href="#gallery" class="hover:text-terracotta transition-colors">Gallery</a>
+          </div>
+          <div class="flex flex-col gap-2.5">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-espresso">Connect</p>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-terracotta transition-colors">Instagram</a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" class="hover:text-terracotta transition-colors">TikTok</a>
+            <a href="https://spotify.com" target="_blank" rel="noopener" class="hover:text-terracotta transition-colors">Spotify</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col items-center justify-between gap-4 text-xs text-muted sm:flex-row">
+        <p>© 2026 Solstice Events. All rights reserved.</p>
+        <p>Designed for golden hours &amp; unforgettable nights.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       EVENT DETAILS MODAL
+  ========================================================== -->
+  <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/60 p-4 backdrop-blur-sm modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[2rem] border hairline bg-cream shadow-2xl">
+      <button id="closeEventModal" aria-label="Close modal" class="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border hairline bg-cream/95 text-espresso hover:bg-terracotta hover:text-white hover:border-terracotta transition-colors">
+        ✕
+      </button>
+      <div class="h-64 w-full overflow-hidden bg-sand sm:h-72">
+        <img id="modalImage" src="" alt="" class="h-full w-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="modalCategory" class="rounded-full bg-sand px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-terracotta"></span>
+          <span id="modalDate" class="text-xs font-medium text-muted"></span>
+        </div>
+        <h3 id="modalTitle" class="mt-3 font-serif text-4xl text-espresso"></h3>
+        <p id="modalLocation" class="mt-1 text-sm font-medium text-sage"></p>
+        <p id="modalDesc" class="mt-4 text-sm leading-relaxed text-muted"></p>
+        <div class="mt-6 border-t hairline pt-5">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-espresso">Experience Highlights</p>
+          <ul id="modalHighlights" class="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-2"></ul>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button id="modalBookBtn" class="flex-1 rounded-full bg-terracotta px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-espresso transition-colors">
+            Reserve / Book Similar Event
+          </button>
+          <button id="modalDismissBtn" class="rounded-full border hairline px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-espresso hover:bg-sand transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL
+  ========================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/90 p-4 backdrop-blur-md" role="dialog" aria-modal="true">
+    <button id="closeLightbox" aria-label="Close lightbox" class="absolute top-5 right-5 flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 text-cream hover:bg-terracotta hover:border-terracotta transition-colors">
+      ✕
+    </button>
+    <button id="prevPhoto" aria-label="Previous photo" class="absolute left-3 sm:left-6 flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 bg-espresso/60 text-cream hover:bg-terracotta transition-colors">
+      ‹
+    </button>
+    <figure class="max-w-4xl w-full text-center">
+      <img id="lightboxImg" src="" alt="" class="mx-auto max-h-[78vh] w-auto rounded-2xl object-contain shadow-2xl" />
+      <figcaption id="lightboxCaption" class="mt-4 text-sm font-medium text-cream/85"></figcaption>
+    </figure>
+    <button id="nextPhoto" aria-label="Next photo" class="absolute right-3 sm:right-6 flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 bg-espresso/60 text-cream hover:bg-terracotta transition-colors">
+      ›
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 rounded-full bg-espresso px-5 py-3 text-xs font-semibold text-cream shadow-lg">
+    <span class="h-2 w-2 rounded-full bg-saffron"></span>
+    <span id="toastText">Booking form updated!</span>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT
+  ========================================================== -->
+  <script>
+    // Event Data
+    const eventsData = [
+      {
+        id: 'golden-hour-rooftop',
+        title: 'Golden Hour Rooftop',
+        category: 'Rooftop',
+        date: 'May 16, 2026',
+        location: 'Sky Terrace',
+        image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=85',
+        description: 'Our signature sunset gathering overlooking the skyline. Warm disco, Balearic house on vinyl, and crisp citrus spritzes as the sky turns terracotta.',
+        highlights: ['Vinyl sunset DJ sets', 'Open-air spritz bar', 'Golden-hour photo lounge', 'Doors at 4:00 PM']
+      },
+      {
+        id: 'botanical-garden-soiree',
+        title: 'Botanical Garden Soirée',
+        category: 'Garden',
+        date: 'June 7, 2026',
+        location: 'The Glasshouse',
+        image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85',
+        description: 'An enchanted afternoon surrounded by olive trees, linen-draped tables, live acoustic percussion, and organic seasonal plates.',
+        highlights: ['Lush conservatory setting', 'Live percussion & DJ', 'Botanical cocktails', 'Limited to 180 guests']
+      },
+      {
+        id: 'amalfi-poolside-session',
+        title: 'Amalfi Poolside Session',
+        category: 'Rooftop',
+        date: 'June 28, 2026',
+        location: 'Mirage Deck',
+        image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=85',
+        description: 'Mediterranean summer energy right by the water. Sun loungers, chilled rosé, striped parasols, and breezy house rhythms all afternoon.',
+        highlights: ['Poolside cabanas', 'Italian aperitivo menu', 'All-day resident DJs', 'Resort chic dress code']
+      },
+      {
+        id: 'vinyl-natural-wine',
+        title: 'Vinyl & Natural Wine Night',
+        category: 'Private',
+        date: 'July 12, 2026',
+        location: 'Studio 09',
+        image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=85',
+        description: 'An intimate listening-bar evening hosted inside an airy art gallery. Curated low-intervention wines paired with deep soul, jazz, and funk records.',
+        highlights: ['Custom Hi-Fi sound system', 'Sommelier wine flight', 'Artisan grazing table', 'Intimate 90-guest cap']
+      },
+      {
+        id: 'midsummer-secret-dinner',
+        title: 'Midsummer Secret Dinner',
+        category: 'Private',
+        date: 'July 26, 2026',
+        location: 'Undisclosed Villa',
+        image: 'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1000&q=85',
+        description: 'A long-table culinary celebration revealed to confirmed guests 24 hours prior. Candlelight, live strings, and a late-night courtyard dance floor.',
+        highlights: ['4-course chef tasting', 'Secret villa location', 'Live strings to DJ transition', 'Complimentary welcome pour']
+      },
+      {
+        id: 'solstice-weekend-festival',
+        title: 'Solstice Weekend Festival',
+        category: 'Festival',
+        date: 'August 15, 2026',
+        location: 'Coastal Park',
+        image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1000&q=85',
+        description: 'Our flagship annual open-air celebration bringing together two sunlit stages, local culinary pop-ups, wellness lounges, and headline selectors.',
+        highlights: ['2 curated outdoor stages', '12+ artists & DJs', 'Food & market village', 'Sunset finale performance']
+      }
+    ];
+
+    // Gallery Photos
+    const galleryPhotos = [
+      { src: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=85', caption: 'Golden Hour Rooftop Crowd' },
+      { src: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=85', caption: 'Artisanal Citrus Cocktails' },
+      { src: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1000&q=85', caption: 'Sunset DJ Session' },
+      { src: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85', caption: 'Long-Table Garden Styling' },
+      { src: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=85', caption: 'Open-Air Festival Lights' },
+      { src: 'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1000&q=85', caption: 'Champagne Toast at Dusk' }
+    ];
+
+    // Render Events Grid
+    const eventsGrid = document.getElementById('eventsGrid');
+    let currentFilter = 'All';
+
+    function renderEvents(filter = 'All') {
+      currentFilter = filter;
+      const filtered = filter === 'All'
+        ? eventsData
+        : eventsData.filter(ev => ev.category === filter);
+
+      eventsGrid.innerHTML = filtered.map(ev => `
+        <article class="group flex flex-col overflow-hidden rounded-[2rem] border hairline bg-cream transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+          <div class="relative h-60 overflow-hidden bg-sand">
+            <img
+              src="${ev.image}"
+              onerror="this.src='https://placehold.co/800x600/F2ECE1/1A1816?text=${encodeURIComponent(ev.title)}'"
+              alt="${ev.title}"
+              class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <span class="absolute top-4 left-4 rounded-full border hairline bg-cream/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-terracotta backdrop-blur-sm">
+              ${ev.category}
+            </span>
+          </div>
+          <div class="flex flex-1 flex-col justify-between p-6">
+            <div>
+              <div class="flex items-center justify-between text-xs font-medium text-muted">
+                <span>${ev.date}</span>
+                <span>${ev.location}</span>
+              </div>
+              <h3 class="mt-2 font-serif text-3xl text-espresso">${ev.title}</h3>
+            </div>
+            <button
+              onclick="openEventModal('${ev.id}')"
+              class="mt-6 w-full rounded-full border hairline bg-transparent py-3 text-xs font-semibold uppercase tracking-wider text-espresso transition-colors hover:border-espresso hover:bg-espresso hover:text-cream"
+            >
+              View Details
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderEvents('All');
+
+    // Filter Buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn rounded-full border hairline bg-cream px-4 py-2 text-xs font-semibold uppercase tracking-wider text-espresso hover:border-terracotta transition-colors';
+        });
+        btn.className = 'filter-btn rounded-full bg-espresso px-4 py-2 text-xs font-semibold uppercase tracking-wider text-cream transition-colors';
+        renderEvents(btn.dataset.filter);
+      });
+    });
+
+    // Event Modal Logic
+    const eventModal = document.getElementById('eventModal');
+    let selectedEventTitle = '';
+
+    window.openEventModal = function(id) {
+      const ev = eventsData.find(item => item.id === id);
+      if (!ev) return;
+      selectedEventTitle = ev.title;
+      document.getElementById('modalImage').src = ev.image;
+      document.getElementById('modalImage').alt = ev.title;
+      document.getElementById('modalCategory').textContent = ev.category;
+      document.getElementById('modalDate').textContent = ev.date;
+      document.getElementById('modalTitle').textContent = ev.title;
+      document.getElementById('modalLocation').textContent = ev.location;
+      document.getElementById('modalDesc').textContent = ev.description;
+      document.getElementById('modalHighlights').innerHTML = ev.highlights
+        .map(h => `<li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-terracotta"></span>${h}</li>`)
+        .join('');
+
+      eventModal.classList.remove('hidden');
+      eventModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeEventModal() {
+      eventModal.classList.add('hidden');
+      eventModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeEventModal').addEventListener('click', closeEventModal);
+    document.getElementById('modalDismissBtn').addEventListener('click', closeEventModal);
+    eventModal.addEventListener('click', e => {
+      if (e.target === eventModal) closeEventModal();
+    });
+
+    // Pre-fill Booking Form from Modal
+    document.getElementById('modalBookBtn').addEventListener('click', () => {
+      closeEventModal();
+      const select = document.getElementById('eventType');
+      if (select && selectedEventTitle) {
+        select.value = selectedEventTitle;
+      }
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Selected "${selectedEventTitle}" in the booking form`);
+    });
+
+    // Render Gallery Grid
+    const galleryGrid = document.getElementById('galleryGrid');
+    galleryGrid.innerHTML = galleryPhotos.map((photo, idx) => `
+      <button onclick="openLightbox(${idx})" class="gallery-card group relative overflow-hidden rounded-[2rem] border hairline bg-sand text-left ${idx === 1 || idx === 4 ? 'sm:translate-y-4' : ''}">
+        <img
+          src="${photo.src}"
+          onerror="this.src='https://placehold.co/800x600/F2ECE1/1A1816?text=SOLSTICE+GALLERY'"
+          alt="${photo.caption}"
+          class="gallery-img h-72 w-full object-cover sm:h-80"
+        />
+        <div class="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-full border hairline bg-cream/92 px-4 py-2 text-xs font-medium text-espresso opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+          <span>${photo.caption}</span>
+          <span class="text-terracotta">↗</span>
+        </div>
+      </button>
+    `).join('');
+
+    // Lightbox Logic
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    let activePhotoIdx = 0;
+
+    window.openLightbox = function(idx) {
+      activePhotoIdx = idx;
+      updateLightbox();
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function updateLightbox() {
+      const p = galleryPhotos[activePhotoIdx];
+      lightboxImg.src = p.src;
+      lightboxImg.alt = p.caption;
+      lightboxCaption.textContent = `${p.caption} (${activePhotoIdx + 1} / ${galleryPhotos.length})`;
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+    document.getElementById('prevPhoto').addEventListener('click', () => {
+      activePhotoIdx = (activePhotoIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
+      updateLightbox();
+    });
+    document.getElementById('nextPhoto').addEventListener('click', () => {
+      activePhotoIdx = (activePhotoIdx + 1) % galleryPhotos.length;
+      updateLightbox();
+    });
+    lightboxModal.addEventListener('click', e => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    // Keyboard Support for Modals
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeEventModal();
+        closeLightbox();
+      }
+      if (!lightboxModal.classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') {
+          activePhotoIdx = (activePhotoIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
+          updateLightbox();
+        } else if (e.key === 'ArrowRight') {
+          activePhotoIdx = (activePhotoIdx + 1) % galleryPhotos.length;
+          updateLightbox();
+        }
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburgerIcon = document.getElementById('hamburgerIcon');
+    const closeIcon = document.getElementById('closeIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      hamburgerIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // Navbar Shadow on Scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('shadow-sm', window.scrollY > 20);
+    });
+
+    // Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // Booking Form Validation
+    const bookingForm = document.getElementById('bookingForm');
+    const formError = document.getElementById('formError');
+    const formSuccess = document.getElementById('formSuccess');
+
+    bookingForm.addEventListener('submit', e => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+      formSuccess.classList.add('hidden');
+
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const type = document.getElementById('eventType').value;
+      const date = document.getElementById('eventDate').value;
+      const guests = document.getElementById('guestCount').value;
+
+      if (!name || !email || !type || !date || !guests) {
+        formError.textContent = 'Please complete all required fields marked with *.';
+        formError.classList.remove('hidden');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        formError.textContent = 'Please enter a valid email address.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formSuccess.classList.remove('hidden');
+      showToast('Booking inquiry sent successfully!');
+      bookingForm.reset();
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
